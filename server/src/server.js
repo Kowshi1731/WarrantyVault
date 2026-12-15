@@ -6,7 +6,13 @@ const { PORT = 5000, MONGO_URI = 'mongodb://127.0.0.1:27017/warrantyvault' } = p
 
 try {
   await mongoose.connect(MONGO_URI);
-  app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
+  app.listen(PORT, (err) => {
+    if (err) {
+      console.error('Could not start the API:', err.message);
+      process.exit(1);
+    }
+    console.log(`API running on http://localhost:${PORT}`);
+  });
 } catch (err) {
   console.error('Could not connect to MongoDB:', err.message);
   process.exit(1);

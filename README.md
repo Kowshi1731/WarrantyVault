@@ -28,14 +28,36 @@ React (client) → /api (Vite proxy) → Express → Mongoose → MongoDB
 ## Setup and run
 Needs Node 20+ and MongoDB (local or Atlas).
 
-    cd server && npm install && cp .env.example .env && npm run dev
-    # second terminal
-    cd client && npm install && npm run dev
+Terminal 1 (backend):
 
-Open http://localhost:5173.
+```
+cd server
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Terminal 2 (frontend):
+
+```
+cd client
+npm install
+npm run dev
+```
+
+Open the address Vite prints (usually http://localhost:5173, or 5174 if that is busy).
 
 ## Testing
-`cd server && npm test`. To include the database CRUD test, set `TEST_MONGO_URI` to a disposable database.
+`cd server && npm test`
+
+| Check | Result |
+|---|---|
+| Month-end date clamping and status boundaries | Passed |
+| Invalid input and invalid id rejected | Passed |
+| Frontend production build | Passed |
+| Database create, read, update, delete | Not yet run (skipped without `TEST_MONGO_URI`) |
+
+To include the database test, set `TEST_MONGO_URI` to a disposable database.
 
 ## Known limitations
 - No login: everyone using the server shares one list. Run it locally only.
@@ -43,9 +65,17 @@ Open http://localhost:5173.
 - Dates and status use UTC, so the day changes at 05:30 IST.
 - Currency is fixed to INR.
 - No automated frontend tests.
+- The API uses port 5000. If another program has it, change `PORT` in `server/.env` and the proxy in `client/vite.config.js`.
 
 ## Screenshots
-_Add your own to `docs/` and link them here._
+These use sample data.
+
+![Product list with expiry alert](docs/dashboard.png)
+
+![Mobile layout](docs/mobile.png)
 
 ## AI development experience
-_Describe your own Code0 sessions here (see docs/code0-log.md). Also mention other AI tools used, including Claude for the initial code._
+Claude (Anthropic) wrote the initial code, tests and documentation.
+
+### Code0
+_To be completed with my own Code0 sessions: 3–5 tasks, how it helped, what I verified and the outcome._
