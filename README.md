@@ -55,7 +55,7 @@ Open the address Vite prints (usually http://localhost:5173, or 5174 if that is 
 | Month-end date clamping and status boundaries | Passed |
 | Invalid input and invalid id rejected | Passed |
 | Frontend production build | Passed |
-| Database create, read, update, delete | Not yet run (skipped without `TEST_MONGO_URI`) |
+| Database create, read, update, delete | Passed |
 
 To include the database test, set `TEST_MONGO_URI` to a disposable database.
 
